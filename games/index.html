@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JECO | Games</title>
+<link rel="icon" type="image/png" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0c0e; color: #c8d4dc; font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #1e2a32; }
+  .title { font-size: 26px; font-weight: 600; color: #e8f0f4; letter-spacing: -0.02em; }
+  .clock { font-size: 16px; color: #6a9eb8; font-weight: 500; }
+
+  .section { margin-bottom: 2rem; }
+  .section-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #6a9eb8; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: #1a2530; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card { background: #0d1318; border: 2px solid #1a2a40; border-radius: 10px; overflow: hidden; text-decoration: none; display: block; transition: border-color 0.15s, transform 0.15s; }
+  .card:hover, .card:focus-visible { border-color: #6ab8e0; transform: translateY(-3px); outline: none; }
+
+  /* Elke screenshot wordt automatisch op 16:9 bijgesneden */
+  .shot { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 600; color: rgba(255,255,255,0.75); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cname { font-size: 15px; font-weight: 500; color: #e0ebf2; padding: 11px 13px; }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .cname { font-size: 13px; padding: 9px 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">JECO | Games</div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div id="games"></div>
+</div>
+
+<script>
+  // ============================================================
+  //  SPELLETJES: één regel per spel
+  //  Toevoegen  = regel kopiëren en aanpassen
+  //  Verwijderen = regel weghalen
+  //  Volgorde: naam, link, bestandsnaam van de screenshot in img/
+  //  (geen screenshot? dan toont de tegel vanzelf de eerste letter)
+  // ============================================================
+  const SPELLETJES = {
+    'Spelletjessites': [
+      ['Poki',                  'https://poki.com/',                                                  'poki.jpg'],
+      ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg'],
+      ['Classic Games',         'https://playclassic.games/',                                         'classic-games.jpg'],
+      ['Retro Games',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
+    ],
+    'Bouwen & ontdekken': [
+      ['Townscaper',            'https://oskarstalberg.com/Townscaper/#GSB0RARueC6Snc9E0lO5B',        'townscaper.jpg'],
+      ['CityRT',                'https://cityrt.com/en/',                                             'cityrt.jpg'],
+      ['RoverKit',              'https://roverkit.org/',                                              'roverkit.jpg'],
+      ['Minecraft Builds',      'https://wbuilds.app/builds',                                         'minecraft-builds.jpg'],
+    ],
+    'Racen': [
+      ['Slow Roads',            'https://slowroads.io/',                                              'slow-roads.jpg'],
+      ['Need for Speed Carbon', 'https://nfscrb.xyz/',                                                'nfs-carbon.jpg'],
+      ['Teleoperator',          'https://mindblown.ai/games/teleoperator',                            'teleoperator.jpg'],
+      ['LibreCorsa',            'https://librecorsa.org/',                                            'librecorsa.jpg'],
+    ],
+    'Vliegen': [
+      ['GeoFS - Vliegen',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg'],
+      ['GeoFS - Website',       'https://www.geo-fs.com/',                                            'geofs-website.jpg'],
+      ['Storm',                 'https://storm.game/',                                                'storm.jpg'],
+    ],
+    'Actie & sport': [
+      ['PES 2013',              'https://pes13.optijuegos.net/pes13',                                 'pes-2013.jpg'],
+      ['Half-Life 2',           'https://hl2.slqnt.dev/',                                             'half-life-2.jpg'],
+      ['Half-Life 2 Sounds',    'https://www.sounds-resource.com/pc_computer/halflife2episodes/',     'half-life-2-sounds.jpg'],
+    ],
+    'Retro & MSX': [
+      ['Golvellius 2',          'https://www.file-hunter.com/MSX/index.php?id=golvellius2',           'golvellius-2.jpg'],
+      ['The Maze of Galious',   'http://bifi.msxnet.org/msxnet/konami/mog/',                          'maze-of-galious.jpg'],
+      ['File-Hunter',           'https://www.file-hunter.com',                                        'file-hunter.jpg'],
+    ],
+  };
+
+  // ---------- hieronder hoef je niets te wijzigen ----------
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  let n = 0;
+  for (const [blok, lijst] of Object.entries(SPELLETJES)) {
+    const section = el('div', 'section');
+    section.append(el('div', 'section-label', blok));
+    const grid = el('div', 'grid');
+    for (const [naam, link, plaatje] of lijst) {
+      const a = el('a', 'card');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener';
+      const shot = el('div', 'shot', naam[0].toUpperCase());
+      const hue = (n++ * 47) % 360;
+      shot.style.background = `linear-gradient(135deg, hsl(${hue} 45% 34%), hsl(${hue + 40} 50% 20%))`;
+      const img = el('img');
+      img.alt = '';
+      img.onerror = () => img.remove();
+      img.src = 'img/' + plaatje;
+      shot.append(img);
+      a.append(shot, el('div', 'cname', naam));
+      grid.append(a);
+    }
+    section.append(grid);
+    document.getElementById('games').append(section);
+  }
+
+  function tick() {
+    document.getElementById('clock').textContent = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

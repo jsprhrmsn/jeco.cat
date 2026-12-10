@@ -125,8 +125,6 @@
     'Páginas de juegos': [
       ['Poki',                  'https://poki.com/es',                                                  'poki.jpg'],
       ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg'],
-      ['Juegos clásicos',         'https://playclassic.games/games/',                                         'classic-games.jpg'],
-      ['Juegos retro',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
     ],
     'Construir y explorar': [
       ['Townscaper',            'https://oskarstalberg.com/Townscaper/#GSB0RARueC6Snc9E0lO5B',        'townscaper.jpg'],
@@ -151,6 +149,8 @@
     'Retro y MSX': [
       ['Golvellius 2',          'https://www.file-hunter.com/MSX/index.php?id=golvellius2',           'golvellius-2.jpg'],
       ['File-Hunter',           'https://www.file-hunter.com/MSX/',                                        'file-hunter.jpg'],
+      ['Juegos clásicos',         'https://playclassic.games/games/',                                         'classic-games.jpg'],
+      ['Juegos retro',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
     ],
   };
 
@@ -242,7 +242,7 @@
     $('azar-link').href = s.link;
     laatste = s;
   }
-  function kies() { const r = alle.filter(s => s !== laatste); return r[Math.floor(Math.random() * r.length)]; }
+  function kies() { const r = alle.filter(s => s !== laatste && s.blok !== 'Retro y MSX'); return r[Math.floor(Math.random() * r.length)]; }
   function gooi() {
     clearInterval(timer);
     let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 10;

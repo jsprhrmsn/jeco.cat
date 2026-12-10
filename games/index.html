@@ -1,47 +1,112 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JECO | Games</title>
+<title>JECO | Juegos</title>
 <link rel="icon" type="image/png" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0a0c0e; color: #c8d4dc; font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
 
-  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #1e2a32; }
-  .title { font-size: 26px; font-weight: 600; color: #e8f0f4; letter-spacing: -0.02em; }
-  .clock { font-size: 16px; color: #6a9eb8; font-weight: 500; }
+  /* ---------- tema's ---------- */
+  :root { --bg: #0a0c0e; --card: #0d1318; --line: #1a2a40; --accent: #6ab8e0; --text: #e8f0f4; --label: #6a9eb8; --deco: none; }
+  [data-tema="espacio"] { --bg: #0b0822; --card: #15103a; --line: #372a78; --accent: #b79cff; --label: #a998e8;
+    --deco: radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 120px 90px, #cbd, transparent), radial-gradient(2px 2px at 200px 160px, #fff9, transparent), radial-gradient(1px 1px at 70px 190px, #fff, transparent), radial-gradient(1.5px 1.5px at 170px 30px, #adf, transparent); --size: 240px 220px; }
+  [data-tema="jungla"] { --bg: #07200f; --card: #0d2e18; --line: #1f5a30; --accent: #8be06a; --label: #8fcf88;
+    --deco: radial-gradient(ellipse 60px 22px at 50px 60px, #0d3a1a, transparent 98%), radial-gradient(ellipse 22px 60px at 170px 130px, #0b3317, transparent 98%); --size: 230px 200px; }
+  [data-tema="neon"] { --bg: #10001c; --card: #1c0530; --line: #8a1a9c; --accent: #19f0ff; --label: #ff6be6;
+    --deco: linear-gradient(#ff2bd622 1px, transparent 1px), linear-gradient(90deg, #19f0ff1c 1px, transparent 1px); --size: 46px 46px; }
+  [data-tema="oceano"] { --bg: #04283d; --card: #07364f; --line: #146a8c; --accent: #ffd166; --label: #7fd3e6;
+    --deco: radial-gradient(circle at 60px 60px, transparent 13px, #7fd3e61c 14px 15px, transparent 16px), radial-gradient(circle at 150px 130px, transparent 6px, #7fd3e622 7px 8px, transparent 9px); --size: 210px 190px; }
+
+  body { background-color: var(--bg); background-image: var(--deco); background-size: var(--size, auto); color: var(--text); font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .title { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; }
+  .clock { font-size: 16px; color: var(--label); font-weight: 500; margin-left: 6px; }
+  .btn { font-size: 14px; font-weight: 500; padding: 10px 15px; border-radius: 10px; background: var(--card); border: 2px solid var(--line); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: #0a0c0e; font-weight: 600; }
+  .btn.main:hover { filter: brightness(1.12); }
 
   .section { margin-bottom: 2rem; }
-  .section-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #6a9eb8; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: #1a2530; }
-
+  .section-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
-  .card { background: #0d1318; border: 2px solid #1a2a40; border-radius: 10px; overflow: hidden; text-decoration: none; display: block; transition: border-color 0.15s, transform 0.15s; }
-  .card:hover, .card:focus-visible { border-color: #6ab8e0; transform: translateY(-3px); outline: none; }
+  .card { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 10px; overflow: hidden; transition: border-color 0.15s, transform 0.15s; }
+  .card:hover, .card:focus-within { border-color: var(--accent); transform: translateY(-3px); }
+  .card a { display: block; color: inherit; text-decoration: none; }
+  .card a:focus-visible { outline-offset: -3px; }
+  .star { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 19px; line-height: 36px; }
+  .star:hover { transform: scale(1.15); }
+  .star[aria-pressed="true"] { color: #ffd400; }
 
   /* Elke screenshot wordt automatisch op 16:9 bijgesneden */
-  .shot { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 600; color: rgba(255,255,255,0.75); }
+  .shot { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 600; color: rgba(255,255,255,0.75); overflow: hidden; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cname { font-size: 15px; font-weight: 500; color: #e0ebf2; padding: 11px 13px; }
+  .cname { font-size: 15px; font-weight: 500; padding: 11px 13px; }
+  .tags { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,0.72); color: #fff; }
+  .tag.nuevo { background: #ffd400; color: #1a1400; }
+
+  dialog { margin: auto; width: min(440px, 92vw); padding: 24px; border: 2px solid var(--accent); border-radius: 16px; background: var(--card); color: var(--text); text-align: center; }
+  dialog::backdrop { background: rgba(0,0,0,0.72); }
+  dialog h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+  dialog .shot { border-radius: 10px; margin-bottom: 12px; }
+  dialog p { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .row a { text-decoration: none; }
+  .qr svg { display: block; width: 240px; margin: 0 auto 14px; border-radius: 10px; }
+  .temas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .temas .btn[aria-pressed="true"] { border-color: var(--accent); }
 
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .cname { font-size: 13px; padding: 9px 10px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="title">JECO | Games</div>
+    <div class="title">JECO | Juegos</div>
+    <button class="btn main" id="b-azar">🎲 ¡Sorpréndeme!</button>
+    <button class="btn" id="b-tema">🎨 Tema</button>
+    <button class="btn" id="b-qr">📱 Compartir</button>
     <div class="clock" id="clock">--:--</div>
   </div>
+  <div id="favoritos"></div>
   <div id="games"></div>
 </div>
+
+<dialog id="d-azar">
+  <h2>🎲 ¡Te toca jugar a...!</h2>
+  <div class="shot" id="azar-shot"></div>
+  <p id="azar-naam"></p>
+  <div class="row">
+    <a class="btn main" id="azar-link" target="_blank" rel="noopener">▶ ¡Jugar!</a>
+    <button class="btn" id="azar-otra">Otra vez</button>
+    <button class="btn" data-cerrar>Cerrar</button>
+  </div>
+</dialog>
+
+<dialog id="d-qr">
+  <h2>📱 Compartir con amigos</h2>
+  <div class="qr" role="img" aria-label="Código QR de jeco.cat/games"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 248" class="segno"><g transform="scale(8)"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M3 3.5h7m2 0h1m1 0h1m1 0h2m3 0h7m-25 1h1m5 0h1m1 0h1m3 0h1m3 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m3 0h1m1 0h3m-17 1h1m5 0h1m1 0h7m2 0h2m2 0h3m-24 1h6m1 0h1m1 0h3m2 0h3m2 0h5m-20 1h1m1 0h1m2 0h1m4 0h2m2 0h2m1 0h1m1 0h2m-25 1h2m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m-19 1h1m1 0h1m2 0h2m2 0h1m2 0h2m4 0h1m-25 1h3m2 0h1m1 0h3m4 0h3m2 0h1m3 0h1m-24 1h1m1 0h2m2 0h2m2 0h4m1 0h3m2 0h2m1 0h2m-25 1h1m1 0h2m7 0h1m4 0h2m4 0h1m1 0h1m-25 1h1m4 0h3m3 0h1m1 0h1m1 0h6m1 0h1m-15 1h2m2 0h2m2 0h1m3 0h1m1 0h1m-23 1h7m3 0h2m4 0h1m1 0h1m1 0h2m2 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m1 0h3m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h10m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h2m2 0h1m2 0h1m1 0h2m-25 1h1m1 0h3m1 0h1m2 0h4m2 0h1m3 0h1m2 0h1m1 0h1m-25 1h1m5 0h1m2 0h3m4 0h2m1 0h2m3 0h1m-25 1h7m1 0h2m2 0h3m1 0h2m3 0h1m2 0h1"/></g></svg></div>
+  <p>jeco.cat/games</p>
+  <button class="btn" data-cerrar>Cerrar</button>
+</dialog>
+
+<dialog id="d-tema">
+  <h2>🎨 Elige tu tema</h2>
+  <div class="temas" id="temas"></div>
+  <button class="btn" data-cerrar>Cerrar</button>
+</dialog>
 
 <script>
   // ============================================================
@@ -50,76 +115,174 @@
   //  Verwijderen = regel weghalen
   //  Volgorde: naam, link, bestandsnaam van de screenshot in img/
   //  (geen screenshot? dan toont de tegel vanzelf de eerste letter)
+  //
+  //  Extra labels, achteraan de regel:
+  //    {online: true}         = label "Online" (samen spelen)
+  //    {nuevo: '2026-12-10'}  = label "Nuevo", verdwijnt na 14 dagen
+  //    allebei: {online: true, nuevo: '2026-12-10'}
   // ============================================================
   const SPELLETJES = {
-    'Spelletjessites': [
-      ['Poki',                  'https://poki.com/',                                                  'poki.jpg'],
+    'Páginas de juegos': [
+      ['Poki',                  'https://poki.com/es',                                                  'poki.jpg'],
       ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg'],
-      ['Classic Games',         'https://playclassic.games/',                                         'classic-games.jpg'],
-      ['Retro Games',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
+      ['Juegos clásicos',         'https://playclassic.games/games/',                                         'classic-games.jpg'],
+      ['Juegos retro',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
     ],
-    'Bouwen & ontdekken': [
+    'Construir y explorar': [
       ['Townscaper',            'https://oskarstalberg.com/Townscaper/#GSB0RARueC6Snc9E0lO5B',        'townscaper.jpg'],
-      ['CityRT',                'https://cityrt.com/en/',                                             'cityrt.jpg'],
+      ['CityRT',                'https://cityrt.com/es/',                                             'cityrt.jpg', {online: true}],
       ['RoverKit',              'https://roverkit.org/',                                              'roverkit.jpg'],
-      ['Minecraft Builds',      'https://wbuilds.app/builds',                                         'minecraft-builds.jpg'],
+      ['Ideas para Minecraft',      'https://wbuilds.app/builds',                                         'minecraft-builds.jpg'],
     ],
-    'Racen': [
+    'Carreras': [
       ['Slow Roads',            'https://slowroads.io/',                                              'slow-roads.jpg'],
       ['Need for Speed Carbon', 'https://nfscrb.xyz/',                                                'nfs-carbon.jpg'],
-      ['Teleoperator',          'https://mindblown.ai/games/teleoperator',                            'teleoperator.jpg'],
+      ['Teleoperator',          'https://mindblown.ai/games/teleoperator',                            'teleoperator.jpg', {online: true}],
       ['LibreCorsa',            'https://librecorsa.org/',                                            'librecorsa.jpg'],
     ],
-    'Vliegen': [
-      ['GeoFS - Vliegen',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg'],
-      ['GeoFS - Website',       'https://www.geo-fs.com/',                                            'geofs-website.jpg'],
-      ['Storm',                 'https://storm.game/',                                                'storm.jpg'],
+    'Volar': [
+      ['GeoFS - Volar',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg', {online: true}],
+      ['GeoFS - Web',       'https://www.geo-fs.com/',                                            'geofs-website.jpg'],
+      ['Storm',                 'https://storm.game/',                                                'storm.jpg', {online: true}],
     ],
-    'Actie & sport': [
+    'Deportes': [
       ['PES 2013',              'https://pes13.optijuegos.net/pes13',                                 'pes-2013.jpg'],
-      ['Half-Life 2',           'https://hl2.slqnt.dev/',                                             'half-life-2.jpg'],
-      ['Half-Life 2 Sounds',    'https://www.sounds-resource.com/pc_computer/halflife2episodes/',     'half-life-2-sounds.jpg'],
     ],
-    'Retro & MSX': [
+    'Retro y MSX': [
       ['Golvellius 2',          'https://www.file-hunter.com/MSX/index.php?id=golvellius2',           'golvellius-2.jpg'],
-      ['The Maze of Galious',   'http://bifi.msxnet.org/msxnet/konami/mog/',                          'maze-of-galious.jpg'],
-      ['File-Hunter',           'https://www.file-hunter.com',                                        'file-hunter.jpg'],
+      ['File-Hunter',           'https://www.file-hunter.com/MSX/',                                        'file-hunter.jpg'],
     ],
   };
 
   // ---------- hieronder hoef je niets te wijzigen ----------
+  const $ = id => document.getElementById(id);
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text) e.textContent = text;
     return e;
   }
+  // opslag blijft op dit apparaat; werkt de opslag niet, dan werkt de pagina gewoon door
+  function lees(key, def) { try { return JSON.parse(localStorage.getItem(key)) ?? def; } catch { return def; } }
+  function bewaar(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} }
 
-  let n = 0;
-  for (const [blok, lijst] of Object.entries(SPELLETJES)) {
-    const section = el('div', 'section');
-    section.append(el('div', 'section-label', blok));
-    const grid = el('div', 'grid');
-    for (const [naam, link, plaatje] of lijst) {
-      const a = el('a', 'card');
-      a.href = link; a.target = '_blank'; a.rel = 'noopener';
-      const shot = el('div', 'shot', naam[0].toUpperCase());
-      const hue = (n++ * 47) % 360;
-      shot.style.background = `linear-gradient(135deg, hsl(${hue} 45% 34%), hsl(${hue + 40} 50% 20%))`;
-      const img = el('img');
-      img.alt = '';
-      img.onerror = () => img.remove();
-      img.src = 'img/' + plaatje;
-      shot.append(img);
-      a.append(shot, el('div', 'cname', naam));
-      grid.append(a);
-    }
-    section.append(grid);
-    document.getElementById('games').append(section);
+  const alle = [];
+  for (const [blok, lijst] of Object.entries(SPELLETJES))
+    for (const [naam, link, plaatje, extra = {}] of lijst)
+      alle.push({ blok, naam, link, plaatje, extra, hue: (alle.length * 47) % 360 });
+
+  function vulShot(shot, s) {
+    shot.textContent = s.naam[0].toUpperCase();
+    shot.style.background = `linear-gradient(135deg, hsl(${s.hue} 45% 34%), hsl(${s.hue + 40} 50% 20%))`;
+    const img = el('img');
+    img.alt = '';
+    img.onerror = () => img.remove();
+    img.src = 'img/' + s.plaatje;
+    shot.append(img);
   }
 
+  // ---------- tegels en favorieten ----------
+  let favs = lees('jeco-fav', []);
+  if (!Array.isArray(favs)) favs = [];
+
+  function isNuevo(datum) {
+    const dagen = (Date.now() - new Date(datum)) / 864e5;
+    return dagen >= -1 && dagen < 14;
+  }
+  function maakKaart(s) {
+    const card = el('div', 'card');
+    const a = el('a');
+    a.href = s.link; a.target = '_blank'; a.rel = 'noopener';
+    const shot = el('div', 'shot');
+    vulShot(shot, s);
+    const tags = el('div', 'tags');
+    if (s.extra.nuevo && isNuevo(s.extra.nuevo)) tags.append(el('span', 'tag nuevo', '🆕 Nuevo'));
+    if (s.extra.online) tags.append(el('span', 'tag', '👥 Online'));
+    shot.append(tags);
+    a.append(shot, el('div', 'cname', s.naam));
+    const ster = el('button', 'star');
+    ster.dataset.naam = s.naam;
+    ster.onclick = () => {
+      favs = favs.includes(s.naam) ? favs.filter(n => n !== s.naam) : [...favs, s.naam];
+      bewaar('jeco-fav', favs);
+      toonFavs();
+    };
+    card.append(a, ster);
+    return card;
+  }
+  function maakSectie(titel, lijst) {
+    const section = el('div', 'section');
+    const grid = el('div', 'grid');
+    grid.append(...lijst.map(maakKaart));
+    section.append(el('div', 'section-label', titel), grid);
+    return section;
+  }
+  function toonFavs() {
+    const lijst = favs.map(n => alle.find(s => s.naam === n)).filter(Boolean);
+    $('favoritos').replaceChildren(...(lijst.length ? [maakSectie('⭐ Mis favoritos', lijst)] : []));
+    document.querySelectorAll('.star').forEach(b => {
+      const aan = favs.includes(b.dataset.naam);
+      b.textContent = aan ? '★' : '☆';
+      b.setAttribute('aria-pressed', aan);
+      b.title = aan ? 'Quitar de favoritos' : 'Añadir a favoritos';
+      b.setAttribute('aria-label', b.dataset.naam + ': favorito');
+    });
+  }
+  for (const blok of Object.keys(SPELLETJES)) {
+    const lijst = alle.filter(s => s.blok === blok);
+    if (lijst.length) $('games').append(maakSectie(blok, lijst));
+  }
+  toonFavs();
+
+  // ---------- ¡Sorpréndeme! ----------
+  let laatste = null, timer = null;
+  function toonKeuze(s) {
+    vulShot($('azar-shot'), s);
+    $('azar-naam').textContent = s.naam;
+    $('azar-link').href = s.link;
+    laatste = s;
+  }
+  function kies() { const r = alle.filter(s => s !== laatste); return r[Math.floor(Math.random() * r.length)]; }
+  function gooi() {
+    clearInterval(timer);
+    let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 10;
+    $('azar-link').style.visibility = 'hidden';
+    const stap = () => {
+      toonKeuze(kies());
+      if (--n <= 0) { clearInterval(timer); $('azar-link').style.visibility = ''; }
+    };
+    stap();
+    if (n > 0) timer = setInterval(stap, 110);
+  }
+  $('b-azar').onclick = () => { $('d-azar').showModal(); gooi(); };
+  $('azar-otra').onclick = gooi;
+  $('azar-link').onclick = () => $('d-azar').close();
+
+  // ---------- thema's ----------
+  const TEMAS = { noche: '🌙 Noche', espacio: '🚀 Espacio', jungla: '🌴 Jungla', neon: '⚡ Neón', oceano: '🐠 Océano' };
+  function zetTema(t) {
+    if (!TEMAS[t]) t = 'noche';
+    document.documentElement.dataset.tema = t;
+    bewaar('jeco-tema', t);
+    document.querySelectorAll('#temas .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  }
+  for (const [t, naam] of Object.entries(TEMAS)) {
+    const b = el('button', 'btn', naam);
+    b.dataset.t = t;
+    b.onclick = () => zetTema(t);
+    $('temas').append(b);
+  }
+  zetTema(lees('jeco-tema', 'noche'));
+
+  $('b-tema').onclick = () => $('d-tema').showModal();
+  $('b-qr').onclick = () => $('d-qr').showModal();
+  document.querySelectorAll('dialog').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.hasAttribute('data-cerrar')) d.close(); });
+    d.addEventListener('close', () => clearInterval(timer));
+  });
+
   function tick() {
-    document.getElementById('clock').textContent = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+    $('clock').textContent = new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
   }
   tick();
   setInterval(tick, 1000);

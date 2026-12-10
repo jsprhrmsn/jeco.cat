@@ -1,125 +1,212 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JECO | Games</title>
-<link rel="icon" type="image/png" href="/favicon-96x96.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0a0c0e; color: #c8d4dc; font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+  <meta charset="UTF-8">
+  <title>jeco.cat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #1e2a32; }
-  .title { font-size: 26px; font-weight: 600; color: #e8f0f4; letter-spacing: -0.02em; }
-  .clock { font-size: 16px; color: #6a9eb8; font-weight: 500; }
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+  <link rel="manifest" href="site.webmanifest">
 
-  .section { margin-bottom: 2rem; }
-  .section-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #6a9eb8; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: #1a2530; }
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
 
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      /* 🎨 Gradient matched to logo yellow */
+      background: linear-gradient(270deg, #ffd400, #e6f0ff, #f2f2f2);
+      background-size: 600% 600%;
+      animation: gradientMove 20s ease infinite;
+    }
 
-  .card { background: #0d1318; border: 2px solid #1a2a40; border-radius: 10px; overflow: hidden; text-decoration: none; display: block; transition: border-color 0.15s, transform 0.15s; }
-  .card:hover, .card:focus-visible { border-color: #6ab8e0; transform: translateY(-3px); outline: none; }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-  /* Elke screenshot wordt automatisch op 16:9 bijgesneden */
-  .shot { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 600; color: rgba(255,255,255,0.75); }
-  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cname { font-size: 15px; font-weight: 500; color: #e0ebf2; padding: 11px 13px; }
+    /* ✨ Noise texture overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .cname { font-size: 13px; padding: 9px 10px; } }
-</style>
+    .card {
+      background: white;
+      padding: 2.8rem 3.2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      text-align: center;
+      z-index: 1;
+
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardFadeIn 0.8s ease forwards;
+    }
+
+    @keyframes cardFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 1.6rem;
+      font-size: 0.95rem;
+    }
+
+    p {
+      margin: 0.7rem 0;
+      line-height: 1.4;
+    }
+
+    .icons {
+      font-size: 1.6rem;
+      margin: 1.4rem 0;
+    }
+
+    .icons a {
+      text-decoration: none;
+      margin: 0 0.3rem;
+      display: inline-block;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icons a:hover {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+
+    .email {
+      font-weight: bold;
+      margin-top: 0.6rem;
+    }
+
+    .trust {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .english {
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: #777;
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 1.4rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+
+    /* 📱 Mobile tweaks */
+    @media (max-width: 480px) {
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+      }
+
+      img {
+        max-width: 260px !important;
+      }
+
+      .icons {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* 🌙 Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(270deg, #1a1a1a, #0f1a2b, #111);
+        background-size: 600% 600%;
+      }
+
+      .card {
+        background: #1e1e1e;
+        color: #f0f0f0;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      }
+
+      .subtitle,
+      footer,
+      .trust,
+      .english {
+        color: #aaa;
+      }
+
+      body::before {
+        opacity: 0.2;
+      }
+    }
+
+    /* ♿ Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="header">
-    <div class="title">JECO | Games</div>
-    <div class="clock" id="clock">--:--</div>
+  <div class="card">
+    <img src="https://jsprhrmsn.github.io/jeco.cat/jeco.png" alt="jeco logo" style="max-width:350px; margin-bottom:0.5rem;">
+
+    <div class="subtitle">Domini privat per a correu familiar</div>
+
+    <p>Domini d’ús privat per a correu electrònic personal.</p>
+    <p>No s’utilitza per a enviaments comercials<br>ni comunicacions massives.</p>
+
+    <div class="icons">
+      <a href="mailto:postmaster@jeco.cat" title="Enviar correu" aria-label="Enviar correu">📧</a>
+      <a href="https://jeco.cat" title="Anar a jeco.cat" aria-label="Anar a jeco.cat">🏠</a>
+    </div>
+
+    <p>Contacte del responsable:</p>
+    <p class="email">postmaster@jeco.cat</p>
+
+    <div class="trust">
+      SPF · DKIM · DMARC configurats correctament
+    </div>
+
+    <div class="english">
+      This domain is used only for private email communication.
+    </div>
+
+    <footer>
+      No hi ha cap web pública associada a aquest domini.<br>
+       © 2026 jeco.cat · v1.4<br><br>
+      <a href="/security.txt">Política de seguretat</a><br>
+    </footer>
   </div>
-  <div id="games"></div>
-</div>
-
-<script>
-  // ============================================================
-  //  SPELLETJES: één regel per spel
-  //  Toevoegen  = regel kopiëren en aanpassen
-  //  Verwijderen = regel weghalen
-  //  Volgorde: naam, link, bestandsnaam van de screenshot in img/
-  //  (geen screenshot? dan toont de tegel vanzelf de eerste letter)
-  // ============================================================
-  const SPELLETJES = {
-    'Spelletjessites': [
-      ['Poki',                  'https://poki.com/',                                                  'poki.jpg'],
-      ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg'],
-      ['Classic Games',         'https://playclassic.games/games/',                                         'classic-games.jpg'],
-      ['Retro Games',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
-    ],
-    'Bouwen & ontdekken': [
-      ['Townscaper',            'https://oskarstalberg.com/Townscaper/#GSB0RARueC6Snc9E0lO5B',        'townscaper.jpg'],
-      ['CityRT',                'https://cityrt.com/en/',                                             'cityrt.jpg'],
-      ['RoverKit',              'https://roverkit.org/',                                              'roverkit.jpg'],
-      ['Minecraft Builds',      'https://wbuilds.app/builds',                                         'minecraft-builds.jpg'],
-    ],
-    'Racen': [
-      ['Slow Roads',            'https://slowroads.io/',                                              'slow-roads.jpg'],
-      ['Need for Speed Carbon', 'https://nfscrb.xyz/',                                                'nfs-carbon.jpg'],
-      ['Teleoperator',          'https://mindblown.ai/games/teleoperator',                            'teleoperator.jpg'],
-      ['LibreCorsa',            'https://librecorsa.org/',                                            'librecorsa.jpg'],
-    ],
-    'Vliegen': [
-      ['GeoFS - Vliegen',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg'],
-      ['GeoFS - Website',       'https://www.geo-fs.com/',                                            'geofs-website.jpg'],
-      ['Storm',                 'https://storm.game/',                                                'storm.jpg'],
-    ],
-    'Actie & sport': [
-      ['PES 2013',              'https://pes13.optijuegos.net/pes13',                                 'pes-2013.jpg'],
-    ],
-    'Retro & MSX': [
-      ['Golvellius 2',          'https://www.file-hunter.com/MSX/index.php?id=golvellius2',           'golvellius-2.jpg'],
-      ['File-Hunter',           'https://www.file-hunter.com/MSX/',                                        'file-hunter.jpg'],
-    ],
-  };
-
-  // ---------- hieronder hoef je niets te wijzigen ----------
-  function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
-
-  let n = 0;
-  for (const [blok, lijst] of Object.entries(SPELLETJES)) {
-    const section = el('div', 'section');
-    section.append(el('div', 'section-label', blok));
-    const grid = el('div', 'grid');
-    for (const [naam, link, plaatje] of lijst) {
-      const a = el('a', 'card');
-      a.href = link; a.target = '_blank'; a.rel = 'noopener';
-      const shot = el('div', 'shot', naam[0].toUpperCase());
-      const hue = (n++ * 47) % 360;
-      shot.style.background = `linear-gradient(135deg, hsl(${hue} 45% 34%), hsl(${hue + 40} 50% 20%))`;
-      const img = el('img');
-      img.alt = '';
-      img.onerror = () => img.remove();
-      img.src = 'img/' + plaatje;
-      shot.append(img);
-      a.append(shot, el('div', 'cname', naam));
-      grid.append(a);
-    }
-    section.append(grid);
-    document.getElementById('games').append(section);
-  }
-
-  function tick() {
-    document.getElementById('clock').textContent = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
-  }
-  tick();
-  setInterval(tick, 1000);
-</script>
+  <script data-goatcounter="https://jspr.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

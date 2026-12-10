@@ -119,12 +119,13 @@
   //  Extra labels, achteraan de regel:
   //    {online: true}         = label "Online" (samen spelen)
   //    {nuevo: '2026-12-10'}  = label "Nuevo", verdwijnt na 14 dagen
-  //    allebei: {online: true, nuevo: '2026-12-10'}
+  //    {sorpresa: false}      = niet kiezen bij ¡Sorpréndeme!
+  //    combineren: {online: true, nuevo: '2026-12-10'}
   // ============================================================
   const SPELLETJES = {
     'Páginas de juegos': [
       ['Poki',                  'https://poki.com/es',                                                  'poki.jpg'],
-      ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg'],
+      ['wix3',                  'https://wix3.com/#popular',                                          'wix3.jpg', {sorpresa: false}],
     ],
     'Construir y explorar': [
       ['Townscaper',            'https://oskarstalberg.com/Townscaper/#GSB0RARueC6Snc9E0lO5B',        'townscaper.jpg'],
@@ -134,21 +135,18 @@
     ],
     'Carreras': [
       ['Slow Roads',            'https://slowroads.io/',                                              'slow-roads.jpg'],
-      ['Need for Speed Carbon', 'https://nfscrb.xyz/',                                                'nfs-carbon.jpg'],
       ['Teleoperator',          'https://mindblown.ai/games/teleoperator',                            'teleoperator.jpg', {online: true}],
       ['LibreCorsa',            'https://librecorsa.org/',                                            'librecorsa.jpg'],
     ],
     'Volar': [
-      ['GeoFS - Volar',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg', {online: true}],
-      ['GeoFS - Web',       'https://www.geo-fs.com/',                                            'geofs-website.jpg'],
+      ['GeoFS',       'https://www.geo-fs.com/geofs.php',                                   'geofs.jpg', {online: true}],
       ['Storm',                 'https://storm.game/',                                                'storm.jpg', {online: true}],
     ],
     'Deportes': [
       ['PES 2013',              'https://pes13.optijuegos.net/pes13',                                 'pes-2013.jpg'],
     ],
     'Retro y MSX': [
-      ['Golvellius 2',          'https://www.file-hunter.com/MSX/index.php?id=golvellius2',           'golvellius-2.jpg'],
-      ['File-Hunter',           'https://www.file-hunter.com/MSX/',                                        'file-hunter.jpg'],
+      ['File-Hunter',           'https://www.file-hunter.com/MSX/index.php',                                        'file-hunter.jpg'],
       ['Juegos clásicos',         'https://playclassic.games/games/',                                         'classic-games.jpg'],
       ['Juegos retro',           'https://www.retrogames.onl/',                                        'retro-games.jpg'],
     ],
@@ -242,7 +240,7 @@
     $('azar-link').href = s.link;
     laatste = s;
   }
-  function kies() { const r = alle.filter(s => s !== laatste && s.blok !== 'Retro y MSX'); return r[Math.floor(Math.random() * r.length)]; }
+  function kies() { const r = alle.filter(s => s !== laatste && s.blok !== 'Retro y MSX' && s.extra.sorpresa !== false); return r[Math.floor(Math.random() * r.length)]; }
   function gooi() {
     clearInterval(timer);
     let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 10;
